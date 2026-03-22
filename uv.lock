@@ -657,6 +657,7 @@ name = "second-brain"
 version = "0.0.1"
 source = { editable = "." }
 dependencies = [
+    { name = "click" },
     { name = "loguru" },
 ]
 
@@ -672,13 +673,16 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "loguru" }]
+requires-dist = [
+    { name = "click", specifier = ">=8.1,<9" },
+    { name = "loguru" },
+]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "mkdocs", specifier = ">=1.6" },
-    { name = "mkdocs-material", specifier = ">=9.6" },
-    { name = "mkdocstrings", extras = ["python"], specifier = ">=0.27" },
+    { name = "mkdocs", specifier = ">=1.6,<2" },
+    { name = "mkdocs-material", specifier = ">=9.6,<10" },
+    { name = "mkdocstrings", extras = ["python"], specifier = ">=0.27,<2" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "pytest-cov", specifier = ">=6.0" },
     { name = "pytest-env", specifier = ">=1.1" },
