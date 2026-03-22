@@ -5,14 +5,14 @@ build-backend = "uv_build"
 [project]
 name = "second-brain"
 version = "0.0.1"
-description = ""
 requires-python = ">=3.13"
 dependencies = [
+    "click>=8.1,<9",
     "loguru",
 ]
 
 [project.scripts]
-second_brain = "second_brain.app:main"
+second_brain = "second_brain.cli:cli"
 
 [dependency-groups]
 dev = [
@@ -20,9 +20,9 @@ dev = [
     "pytest>=8.0",
     "pytest-cov>=6.0",
     "pytest-env>=1.1",
-    "mkdocs>=1.6",
-    "mkdocs-material>=9.6",
-    "mkdocstrings[python]>=0.27",
+    "mkdocs>=1.6,<2",
+    "mkdocs-material>=9.6,<10",
+    "mkdocstrings[python]>=0.27,<2",
 ]
 
 [tool.ruff]
@@ -45,6 +45,7 @@ addopts = [
     "-ra",
 ]
 testpaths = ["tests"]
+markers = ["slow: marks tests that build docs or run external tools"]
 
 [tool.pytest_env]
 env_files = [".env.test"]

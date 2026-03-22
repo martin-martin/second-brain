@@ -5,44 +5,75 @@
 Clone the repository and install dependencies:
 
 ```bash
+git clone <repo-url>
+cd second-brain
 uv sync
 ```
 
 ## Usage
 
-Via the CLI entrypoint:
+Capture a quick thought:
 
 ```bash
-uv run second_brain                          # production defaults
-uv run --env-file .env second_brain          # dev settings
+uv run second_brain new "My brilliant idea about caching"
 ```
 
-Or as a Python module:
+This creates `~/second_brain/2026-03-22-my-brilliant-idea-about-caching.md` with a heading and timestamp. Duplicate titles on the same day get a numeric suffix (`-1`, `-2`, …) to avoid overwriting.
+
+List all notes:
 
 ```bash
-uv run python -m second_brain
+uv run second_brain list
+```
+
+Show a note's content:
+
+```bash
+uv run second_brain show 1
+```
+
+With dev environment variables:
+
+```bash
+uv run --env-file .env second_brain new "Some thought"
+```
+
+Via Python module:
+
+```bash
+uv run python -m second_brain new "Some thought"
 ```
 
 ## Environment Variables
 
-Set environment variables via `.env` file (copy `.env.example` to `.env`):
+`.env.example` is the committed template — copy it to `.env` for development:
 
-| Variable    | Default    | Description                          |
-|-------------|------------|--------------------------------------|
-| `LOG_LEVEL` | `INFO`     | Console log level (DEBUG, INFO, …)   |
-| `LOG_FILE`  | `app.log`  | Path to the log file                 |
+```bash
+cp .env.example .env
+```
 
-When developing, run with `uv run --env-file .env second_brain` to load dev defaults (which set `LOG_LEVEL=DEBUG` for verbose console output).
+| Variable           | Default            | Description                                         |
+|--------------------|--------------------|-----------------------------------------------------|
+| `SECOND_BRAIN_DIR` | `~/second_brain/`  | Directory where notes are stored. Created automatically. |
+| `LOG_LEVEL`        | `INFO`             | Console log level. Set to `DEBUG` in `.env` for verbose output. |
+| `LOG_FILE`         | `app.log`          | Path to the log file.                               |
+
+Note: `uv run --env-file .env` loads the dev environment explicitly (no auto-loading).
+
+## Log Format
+
+Console output uses a compact format with 3-letter level codes (INF, DBG, WRN, etc.).
+See the [Usage Guide](docs/usage.md) for details.
 
 ## Testing
 
-Run the test suite:
+Run tests:
 
 ```bash
 uv run pytest
 ```
 
-Run tests with coverage report:
+Run tests with coverage:
 
 ```bash
 uv run pytest --cov
@@ -50,14 +81,16 @@ uv run pytest --cov
 
 ## Documentation
 
-Preview documentation locally:
+Preview docs locally:
 
 ```bash
 uv run python scripts/serve_docs.py
 ```
 
-Build static documentation:
+Build static docs:
 
 ```bash
 uv run mkdocs build
 ```
+
+See [Docs Stack](docs/docs-stack.md) for tooling decisions and the MkDocs 2.0 situation.

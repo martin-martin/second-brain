@@ -1,4 +1,3 @@
-from second_brain.app import main
+from second_brain.cli import cli
 
-if __name__ == "__main__":
-    main()
+cli()
